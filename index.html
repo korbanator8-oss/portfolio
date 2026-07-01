@@ -1,0 +1,838 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Korban Brown | Portfolio</title>
+  <style>
+    :root {
+      --bg: #0f1117;
+      --bg2: #1a1d27;
+      --bg3: #22263a;
+      --accent: #4f8ef7;
+      --accent2: #7c6af7;
+      --green: #3ecf8e;
+      --text: #e8eaf0;
+      --muted: #8892a4;
+      --border: #2a2f45;
+      --card: #1e2235;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+    }
+
+    /* ── NAV ── */
+    nav {
+      position: fixed;
+      top: 0; left: 0; right: 0;
+      z-index: 100;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 1rem 2.5rem;
+      background: rgba(15,17,23,0.85);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .nav-logo {
+      font-size: 1.2rem;
+      font-weight: 700;
+      background: linear-gradient(135deg, var(--accent), var(--accent2));
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+
+    .nav-links { display: flex; gap: 2rem; list-style: none; }
+    .nav-links a {
+      color: var(--muted);
+      text-decoration: none;
+      font-size: 0.9rem;
+      font-weight: 500;
+      transition: color 0.2s;
+    }
+    .nav-links a:hover { color: var(--text); }
+
+    /* ── HERO ── */
+    .hero {
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: flex-start;
+      padding: 6rem 10vw 4rem;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .hero::before {
+      content: '';
+      position: absolute;
+      top: -200px; right: -200px;
+      width: 600px; height: 600px;
+      background: radial-gradient(circle, rgba(79,142,247,0.12) 0%, transparent 70%);
+      pointer-events: none;
+    }
+
+    .hero-tag {
+      display: inline-block;
+      padding: 0.3rem 0.9rem;
+      background: rgba(79,142,247,0.12);
+      border: 1px solid rgba(79,142,247,0.3);
+      border-radius: 999px;
+      font-size: 0.8rem;
+      color: var(--accent);
+      font-weight: 600;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+      margin-bottom: 1.5rem;
+    }
+
+    .hero h1 {
+      font-size: clamp(2.5rem, 6vw, 4.5rem);
+      font-weight: 800;
+      line-height: 1.1;
+      margin-bottom: 0.5rem;
+    }
+
+    .hero h1 span {
+      background: linear-gradient(135deg, var(--accent), var(--accent2));
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+
+    .hero-subtitle {
+      font-size: clamp(1rem, 2vw, 1.25rem);
+      color: var(--muted);
+      margin-bottom: 2rem;
+      max-width: 540px;
+    }
+
+    .hero-btns { display: flex; gap: 1rem; flex-wrap: wrap; }
+
+    .btn-primary {
+      padding: 0.75rem 1.75rem;
+      background: linear-gradient(135deg, var(--accent), var(--accent2));
+      color: #fff;
+      border: none;
+      border-radius: 8px;
+      font-size: 0.95rem;
+      font-weight: 600;
+      cursor: pointer;
+      text-decoration: none;
+      transition: opacity 0.2s, transform 0.2s;
+    }
+    .btn-primary:hover { opacity: 0.9; transform: translateY(-1px); }
+
+    .btn-secondary {
+      padding: 0.75rem 1.75rem;
+      background: transparent;
+      color: var(--text);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      font-size: 0.95rem;
+      font-weight: 600;
+      cursor: pointer;
+      text-decoration: none;
+      transition: border-color 0.2s, transform 0.2s;
+    }
+    .btn-secondary:hover { border-color: var(--accent); transform: translateY(-1px); }
+
+    .hero-stats {
+      display: flex;
+      gap: 2.5rem;
+      margin-top: 3.5rem;
+      flex-wrap: wrap;
+    }
+
+    .stat { }
+    .stat-num {
+      font-size: 2rem;
+      font-weight: 800;
+      color: var(--accent);
+      display: block;
+    }
+    .stat-label {
+      font-size: 0.8rem;
+      color: var(--muted);
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+    }
+
+    /* ── SECTIONS ── */
+    section {
+      padding: 6rem 10vw;
+    }
+
+    .section-label {
+      font-size: 0.8rem;
+      font-weight: 700;
+      color: var(--accent);
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      margin-bottom: 0.5rem;
+    }
+
+    .section-title {
+      font-size: clamp(1.75rem, 3vw, 2.5rem);
+      font-weight: 800;
+      margin-bottom: 1rem;
+    }
+
+    .section-desc {
+      color: var(--muted);
+      max-width: 560px;
+      margin-bottom: 3rem;
+    }
+
+    /* ── ABOUT ── */
+    #about { background: var(--bg2); }
+
+    .about-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 3rem;
+      align-items: start;
+    }
+
+    .about-text p {
+      color: var(--muted);
+      margin-bottom: 1rem;
+      font-size: 1.05rem;
+    }
+
+    .about-text p strong { color: var(--text); }
+
+    .about-highlights {
+      display: flex;
+      flex-direction: column;
+      gap: 1rem;
+    }
+
+    .highlight-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 1.25rem 1.5rem;
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+      transition: border-color 0.2s;
+    }
+    .highlight-card:hover { border-color: var(--accent); }
+
+    .highlight-icon {
+      font-size: 1.5rem;
+      flex-shrink: 0;
+    }
+
+    .highlight-title { font-weight: 700; margin-bottom: 0.1rem; font-size: 0.95rem; }
+    .highlight-desc { font-size: 0.85rem; color: var(--muted); }
+
+    /* ── SKILLS ── */
+    #skills { background: var(--bg); }
+
+    .skills-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+      gap: 1.25rem;
+    }
+
+    .skill-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 1.5rem;
+      transition: border-color 0.2s, transform 0.2s;
+    }
+    .skill-card:hover { border-color: var(--accent); transform: translateY(-2px); }
+
+    .skill-card-header {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+      margin-bottom: 1rem;
+    }
+
+    .skill-icon {
+      width: 40px; height: 40px;
+      background: rgba(79,142,247,0.12);
+      border-radius: 8px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.2rem;
+      flex-shrink: 0;
+    }
+
+    .skill-name { font-weight: 700; font-size: 1rem; }
+    .skill-level { font-size: 0.8rem; color: var(--muted); }
+
+    .skill-bar {
+      height: 6px;
+      background: var(--bg3);
+      border-radius: 999px;
+      overflow: hidden;
+      margin-top: 0.75rem;
+    }
+
+    .skill-bar-fill {
+      height: 100%;
+      border-radius: 999px;
+      background: linear-gradient(90deg, var(--accent), var(--accent2));
+      transition: width 1s ease;
+    }
+
+    .skill-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.4rem;
+      margin-top: 0.75rem;
+    }
+
+    .tag {
+      padding: 0.2rem 0.6rem;
+      background: rgba(79,142,247,0.1);
+      border: 1px solid rgba(79,142,247,0.2);
+      border-radius: 999px;
+      font-size: 0.75rem;
+      color: var(--accent);
+    }
+
+    /* ── EXPERIENCE ── */
+    #experience { background: var(--bg2); }
+
+    .timeline { display: flex; flex-direction: column; gap: 1.5rem; }
+
+    .timeline-item {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 1.75rem 2rem;
+      display: grid;
+      grid-template-columns: auto 1fr;
+      gap: 1.5rem;
+      align-items: start;
+      transition: border-color 0.2s;
+    }
+    .timeline-item:hover { border-color: var(--accent); }
+
+    .timeline-dot {
+      width: 44px; height: 44px;
+      background: rgba(79,142,247,0.12);
+      border-radius: 10px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.3rem;
+      flex-shrink: 0;
+      margin-top: 2px;
+    }
+
+    .timeline-title { font-size: 1.1rem; font-weight: 700; margin-bottom: 0.15rem; }
+    .timeline-company { font-size: 0.9rem; color: var(--accent); font-weight: 600; margin-bottom: 0.25rem; }
+    .timeline-date { font-size: 0.8rem; color: var(--muted); margin-bottom: 0.75rem; }
+
+    .timeline-bullets { list-style: none; display: flex; flex-direction: column; gap: 0.4rem; }
+    .timeline-bullets li {
+      font-size: 0.9rem;
+      color: var(--muted);
+      padding-left: 1.2rem;
+      position: relative;
+    }
+    .timeline-bullets li::before {
+      content: '▸';
+      position: absolute;
+      left: 0;
+      color: var(--accent);
+    }
+
+    /* ── PROJECTS ── */
+    #projects { background: var(--bg); }
+
+    .projects-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+      gap: 1.5rem;
+    }
+
+    .project-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 1.75rem;
+      display: flex;
+      flex-direction: column;
+      gap: 0.75rem;
+      transition: border-color 0.2s, transform 0.2s;
+    }
+    .project-card:hover { border-color: var(--green); transform: translateY(-3px); }
+
+    .project-icon { font-size: 2rem; }
+
+    .project-title { font-size: 1.05rem; font-weight: 700; }
+    .project-desc { font-size: 0.9rem; color: var(--muted); flex: 1; }
+
+    .project-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.4rem;
+      margin-top: 0.25rem;
+    }
+
+    .tag-green {
+      padding: 0.2rem 0.6rem;
+      background: rgba(62,207,142,0.1);
+      border: 1px solid rgba(62,207,142,0.25);
+      border-radius: 999px;
+      font-size: 0.75rem;
+      color: var(--green);
+    }
+
+    /* ── CONTACT ── */
+    #contact { background: var(--bg2); }
+
+    .contact-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 3rem;
+      align-items: start;
+    }
+
+    .contact-info { display: flex; flex-direction: column; gap: 1rem; }
+
+    .contact-item {
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+      padding: 1.1rem 1.4rem;
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      text-decoration: none;
+      color: var(--text);
+      transition: border-color 0.2s;
+    }
+    .contact-item:hover { border-color: var(--accent); }
+
+    .contact-item-icon { font-size: 1.25rem; }
+    .contact-item-label { font-size: 0.75rem; color: var(--muted); text-transform: uppercase; letter-spacing: 0.05em; }
+    .contact-item-value { font-size: 0.95rem; font-weight: 600; }
+
+    .contact-cta {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 2.5rem;
+      text-align: center;
+    }
+
+    .contact-cta h3 { font-size: 1.4rem; font-weight: 800; margin-bottom: 0.75rem; }
+    .contact-cta p { color: var(--muted); margin-bottom: 1.5rem; font-size: 0.95rem; }
+
+    /* ── FOOTER ── */
+    footer {
+      text-align: center;
+      padding: 2rem;
+      border-top: 1px solid var(--border);
+      color: var(--muted);
+      font-size: 0.85rem;
+    }
+
+    /* ── RESPONSIVE ── */
+    @media (max-width: 768px) {
+      nav { padding: 1rem 1.5rem; }
+      .nav-links { display: none; }
+      section { padding: 4rem 5vw; }
+      .hero { padding: 6rem 5vw 3rem; }
+      .about-grid { grid-template-columns: 1fr; }
+      .contact-grid { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <span class="nav-logo">KB</span>
+  <ul class="nav-links">
+    <li><a href="#about">About</a></li>
+    <li><a href="#skills">Skills</a></li>
+    <li><a href="#experience">Experience</a></li>
+    <li><a href="#projects">Projects</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+  <a href="#contact" class="btn-primary" style="font-size:0.85rem; padding:0.5rem 1.2rem;">Hire Me</a>
+</nav>
+
+<!-- HERO -->
+<section class="hero" id="home">
+  <div class="hero-tag">Open to Remote Work</div>
+  <h1>Hi, I'm <span>Korban Brown</span></h1>
+  <p class="hero-subtitle">
+    A tech-savvy, AI-literate high school grad from Baker City, OR — with real work experience in tutoring and manual labor, and 8+ years behind a keyboard.
+  </p>
+  <div class="hero-btns">
+    <a href="#experience" class="btn-primary">View My Work</a>
+    <a href="#contact" class="btn-secondary">Get In Touch</a>
+  </div>
+  <div class="hero-stats">
+    <div class="stat">
+      <span class="stat-num">8+</span>
+      <span class="stat-label">Years on Computers</span>
+    </div>
+    <div class="stat">
+      <span class="stat-num">2</span>
+      <span class="stat-label">Jobs Completed</span>
+    </div>
+    <div class="stat">
+      <span class="stat-num">100%</span>
+      <span class="stat-label">Remote-Ready</span>
+    </div>
+  </div>
+</section>
+
+<!-- ABOUT -->
+<section id="about">
+  <div class="section-label">About Me</div>
+  <h2 class="section-title">Who I Am</h2>
+  <div class="about-grid">
+    <div class="about-text">
+      <p>
+        I'm a <strong>16-year-old high school student</strong> in Baker City, Oregon — almost graduated and ready to work.
+        I've been using computers for over 8 years and recently completed a <strong>college-level course in AI</strong>.
+      </p>
+      <p>
+        I have real hands-on experience — I've worked physical outdoor jobs with the <strong>US Forest Service</strong>
+        and spent time as a <strong>math tutor assistant</strong>, helping students understand problems one-on-one.
+      </p>
+      <p>
+        I'm looking for <strong>remote, part-time work</strong> where I can put my computer skills,
+        communication ability, and work ethic to use. I pick things up fast, I'm dependable, and I get things done.
+      </p>
+    </div>
+    <div class="about-highlights">
+      <div class="highlight-card">
+        <div class="highlight-icon">🤖</div>
+        <div>
+          <div class="highlight-title">AI Literate</div>
+          <div class="highlight-desc">College course in AI + daily hands-on use of AI tools</div>
+        </div>
+      </div>
+      <div class="highlight-card">
+        <div class="highlight-icon">💻</div>
+        <div>
+          <div class="highlight-title">8+ Years Computing</div>
+          <div class="highlight-desc">Google Workspace, Microsoft Office, general tech</div>
+        </div>
+      </div>
+      <div class="highlight-card">
+        <div class="highlight-icon">📐</div>
+        <div>
+          <div class="highlight-title">Strong in Math</div>
+          <div class="highlight-desc">Tutored students in math problem-solving and concepts</div>
+        </div>
+      </div>
+      <div class="highlight-card">
+        <div class="highlight-icon">🗓️</div>
+        <div>
+          <div class="highlight-title">Flexible Schedule</div>
+          <div class="highlight-desc">Available evenings, weekends, and full-time in summer</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SKILLS -->
+<section id="skills">
+  <div class="section-label">Skills</div>
+  <h2 class="section-title">What I Bring to the Table</h2>
+  <p class="section-desc">A mix of technical ability, communication skills, and real-world experience.</p>
+  <div class="skills-grid">
+
+    <div class="skill-card">
+      <div class="skill-card-header">
+        <div class="skill-icon">🤖</div>
+        <div>
+          <div class="skill-name">AI Tools</div>
+          <div class="skill-level">Advanced</div>
+        </div>
+      </div>
+      <div class="skill-bar"><div class="skill-bar-fill" style="width:85%"></div></div>
+      <div class="skill-tags">
+        <span class="tag">Claude</span>
+        <span class="tag">ChatGPT</span>
+        <span class="tag">AI Prompting</span>
+        <span class="tag">College Coursework</span>
+      </div>
+    </div>
+
+    <div class="skill-card">
+      <div class="skill-card-header">
+        <div class="skill-icon">💻</div>
+        <div>
+          <div class="skill-name">Computer Skills</div>
+          <div class="skill-level">Advanced</div>
+        </div>
+      </div>
+      <div class="skill-bar"><div class="skill-bar-fill" style="width:90%"></div></div>
+      <div class="skill-tags">
+        <span class="tag">Google Workspace</span>
+        <span class="tag">Microsoft Office</span>
+        <span class="tag">Data Entry</span>
+        <span class="tag">8+ Years</span>
+      </div>
+    </div>
+
+    <div class="skill-card">
+      <div class="skill-card-header">
+        <div class="skill-icon">📐</div>
+        <div>
+          <div class="skill-name">Mathematics</div>
+          <div class="skill-level">Strong</div>
+        </div>
+      </div>
+      <div class="skill-bar"><div class="skill-bar-fill" style="width:80%"></div></div>
+      <div class="skill-tags">
+        <span class="tag">Algebra</span>
+        <span class="tag">Geometry</span>
+        <span class="tag">Tutoring</span>
+        <span class="tag">Problem Solving</span>
+      </div>
+    </div>
+
+    <div class="skill-card">
+      <div class="skill-card-header">
+        <div class="skill-icon">🗣️</div>
+        <div>
+          <div class="skill-name">Communication</div>
+          <div class="skill-level">Strong</div>
+        </div>
+      </div>
+      <div class="skill-bar"><div class="skill-bar-fill" style="width:80%"></div></div>
+      <div class="skill-tags">
+        <span class="tag">Written</span>
+        <span class="tag">Verbal</span>
+        <span class="tag">Student Support</span>
+      </div>
+    </div>
+
+    <div class="skill-card">
+      <div class="skill-card-header">
+        <div class="skill-icon">🔧</div>
+        <div>
+          <div class="skill-name">Manual Labor / Operations</div>
+          <div class="skill-level">Experienced</div>
+        </div>
+      </div>
+      <div class="skill-bar"><div class="skill-bar-fill" style="width:75%"></div></div>
+      <div class="skill-tags">
+        <span class="tag">Construction</span>
+        <span class="tag">Fencing</span>
+        <span class="tag">Logistics</span>
+        <span class="tag">Teamwork</span>
+      </div>
+    </div>
+
+    <div class="skill-card">
+      <div class="skill-card-header">
+        <div class="skill-icon">⏱️</div>
+        <div>
+          <div class="skill-name">Work Ethic</div>
+          <div class="skill-level">Reliable</div>
+        </div>
+      </div>
+      <div class="skill-bar"><div class="skill-bar-fill" style="width:95%"></div></div>
+      <div class="skill-tags">
+        <span class="tag">Time Management</span>
+        <span class="tag">Attention to Detail</span>
+        <span class="tag">Self-Motivated</span>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- EXPERIENCE -->
+<section id="experience">
+  <div class="section-label">Experience</div>
+  <h2 class="section-title">Work History</h2>
+  <p class="section-desc">Real jobs with real responsibilities.</p>
+  <div class="timeline">
+
+    <div class="timeline-item">
+      <div class="timeline-dot">🌲</div>
+      <div>
+        <div class="timeline-title">General Laborer</div>
+        <div class="timeline-company">United States Forest Service</div>
+        <div class="timeline-date">June 2024 – Present &nbsp;·&nbsp; Baker City, OR</div>
+        <ul class="timeline-bullets">
+          <li>Built and deconstructed fencing and other field structures</li>
+          <li>Transported and organized materials in large storage facilities</li>
+          <li>Performed physical outdoor labor supporting forest management operations</li>
+          <li>Demonstrated reliability and teamwork in a demanding field environment</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="timeline-item">
+      <div class="timeline-dot">📚</div>
+      <div>
+        <div class="timeline-title">Teacher Assistant</div>
+        <div class="timeline-company">Harvest Christian Academy</div>
+        <div class="timeline-date">September 2023 – May 2024 &nbsp;·&nbsp; Baker City, OR</div>
+        <ul class="timeline-bullets">
+          <li>Provided one-on-one math support, breaking down complex problems step by step</li>
+          <li>Helped students build confidence and independent problem-solving skills</li>
+          <li>Communicated effectively with students of varying skill levels</li>
+          <li>Supported classroom instruction and assisted the lead teacher daily</li>
+        </ul>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- PROJECTS -->
+<section id="projects">
+  <div class="section-label">Projects</div>
+  <h2 class="section-title">Things I've Built & Done</h2>
+  <p class="section-desc">Practical demonstrations of what I can do.</p>
+  <div class="projects-grid">
+
+    <div class="project-card">
+      <div class="project-icon">🌐</div>
+      <div class="project-title">This Portfolio Website</div>
+      <div class="project-desc">
+        Designed and built a professional personal portfolio site from scratch — the one you're looking at right now.
+        Demonstrates web skills and technical ability.
+      </div>
+      <div class="project-tags">
+        <span class="tag-green">HTML</span>
+        <span class="tag-green">CSS</span>
+        <span class="tag-green">JavaScript</span>
+      </div>
+    </div>
+
+    <div class="project-card">
+      <div class="project-icon">🤖</div>
+      <div class="project-title">AI Coursework & Applications</div>
+      <div class="project-desc">
+        Completed a college-level course on artificial intelligence. Applies AI tools daily to solve problems,
+        write effectively, and automate repetitive tasks.
+      </div>
+      <div class="project-tags">
+        <span class="tag-green">AI Literacy</span>
+        <span class="tag-green">Prompt Engineering</span>
+        <span class="tag-green">Automation</span>
+      </div>
+    </div>
+
+    <div class="project-card">
+      <div class="project-icon">📐</div>
+      <div class="project-title">Math Tutoring</div>
+      <div class="project-desc">
+        Helped students at multiple grade levels understand math concepts through clear, patient one-on-one instruction.
+        Strong track record of explaining difficult ideas simply.
+      </div>
+      <div class="project-tags">
+        <span class="tag-green">Teaching</span>
+        <span class="tag-green">Math</span>
+        <span class="tag-green">Communication</span>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact">
+  <div class="section-label">Contact</div>
+  <h2 class="section-title">Let's Work Together</h2>
+  <p class="section-desc">I'm available for remote, part-time work. Reach out and let's talk.</p>
+  <div class="contact-grid">
+    <div class="contact-info">
+      <a href="mailto:korbanator8@gmail.com" class="contact-item">
+        <div class="contact-item-icon">✉️</div>
+        <div>
+          <div class="contact-item-label">Email</div>
+          <div class="contact-item-value">korbanator8@gmail.com</div>
+        </div>
+      </a>
+      <a href="tel:5415195703" class="contact-item">
+        <div class="contact-item-icon">📱</div>
+        <div>
+          <div class="contact-item-label">Phone</div>
+          <div class="contact-item-value">(541) 519-5703</div>
+        </div>
+      </a>
+      <div class="contact-item">
+        <div class="contact-item-icon">📍</div>
+        <div>
+          <div class="contact-item-label">Location</div>
+          <div class="contact-item-value">Baker City, OR — Remote Only</div>
+        </div>
+      </div>
+      <a href="https://www.indeed.com" target="_blank" class="contact-item">
+        <div class="contact-item-icon">💼</div>
+        <div>
+          <div class="contact-item-label">Indeed Profile</div>
+          <div class="contact-item-value">View Resume on Indeed</div>
+        </div>
+      </a>
+    </div>
+    <div class="contact-cta">
+      <h3>Ready to hire?</h3>
+      <p>I'm looking for remote tutoring, data entry, admin support, or general computer work. Part-time, flexible hours. Fast learner. Gets stuff done.</p>
+      <a href="mailto:korbanator8@gmail.com" class="btn-primary">Email Me Now</a>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <p>© 2026 Korban Brown &nbsp;·&nbsp; Baker City, OR &nbsp;·&nbsp; Built with purpose 🚀</p>
+</footer>
+
+<script>
+  // Animate skill bars on scroll
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        entry.target.querySelectorAll('.skill-bar-fill').forEach(bar => {
+          bar.style.width = bar.style.width;
+        });
+      }
+    });
+  }, { threshold: 0.2 });
+
+  document.querySelectorAll('.skill-card').forEach(card => observer.observe(card));
+
+  // Smooth active nav highlight
+  const sections = document.querySelectorAll('section[id]');
+  const navLinks = document.querySelectorAll('.nav-links a');
+
+  window.addEventListener('scroll', () => {
+    let current = '';
+    sections.forEach(s => {
+      if (window.scrollY >= s.offsetTop - 120) current = s.id;
+    });
+    navLinks.forEach(a => {
+      a.style.color = a.getAttribute('href') === '#' + current ? 'var(--text)' : '';
+    });
+  });
+</script>
+
+</body>
+</html>
